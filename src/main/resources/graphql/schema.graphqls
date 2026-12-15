@@ -1,0 +1,66 @@
+type Book {
+    id: ID!
+    title: String!
+    author: Author
+    price: Float
+    pages: Int
+}
+
+input RegisterInput {
+    name: String!
+    email: String!
+    password: String!
+}
+
+input LoginInput {
+    email: String!
+    password: String!
+}
+
+type LoginResponse {
+    token: String!
+    email: String!
+    role: String!
+}
+
+type Query {
+    allBooks: [Book]
+    getBook(id: ID!): Book
+   books(
+       page: Int!,
+       size: Int!,
+       sortBy: String!,
+       direction: String!,
+       search: String
+   ): BookPageResponse
+}
+
+input BookInput {
+    title: String!
+    authorId: ID!
+    price: Float
+    pages: Int
+}
+
+type Mutation {
+    createBook(book: BookInput): Book
+    updateBook(id: ID!, book: BookInput): Book
+    deleteBook(id: ID!): Boolean
+    register(input: RegisterInput): String
+    login(input: LoginInput): LoginResponse
+}
+
+type BookPageResponse {
+    content: [Book]
+    totalElements: Int
+    totalPages: Int
+    currentPage: Int
+    pageSize: Int
+}
+
+type Author {
+    id: ID!
+    name: String!
+    email: String
+}
+
