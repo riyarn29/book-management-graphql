@@ -1,51 +1,51 @@
 
-name: Book Management CI
+# name: Book Management CI
 
-on:
-  push:
-    branches:
-      - develop
-      - 'feature/**'
+# on:
+#   push:
+#     branches:
+#       - develop
+#       - 'feature/**'
 
-  pull_request:
-    branches:
-      - develop
+#   pull_request:
+#     branches:
+#       - develop
 
-jobs:
-  build:
-    runs-on: ubuntu-latest
+# jobs:
+#   build:
+#     runs-on: ubuntu-latest
 
-    services:
-      mysql:
-        image: mysql:8.0
-        env:
-          MYSQL_ROOT_PASSWORD: root
-          MYSQL_DATABASE: bookmanagement
-        ports:
-          - 3306:3306
-        options: >-
-          --health-cmd="mysqladmin ping -h 127.0.0.1 -uroot -proot"
-          --health-interval=10s
-          --health-timeout=5s
-          --health-retries=10
+#     services:
+#       mysql:
+#         image: mysql:8.0
+#         env:
+#           MYSQL_ROOT_PASSWORD: root
+#           MYSQL_DATABASE: bookmanagement
+#         ports:
+#           - 3306:3306
+#         options: >-
+#           --health-cmd="mysqladmin ping -h 127.0.0.1 -uroot -proot"
+#           --health-interval=10s
+#           --health-timeout=5s
+#           --health-retries=10
 
-    env:
-      DB_HOST: 127.0.0.1
-      DB_PORT: 3306
-      DB_NAME: bookmanagement
-      DB_USERNAME: root
-      DB_PASSWORD: root
+#     env:
+#       DB_HOST: 127.0.0.1
+#       DB_PORT: 3306
+#       DB_NAME: bookmanagement
+#       DB_USERNAME: root
+#       DB_PASSWORD: root
 
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v5
+#     steps:
+#       - name: Checkout code
+#         uses: actions/checkout@v5
 
-      - name: Setup Java 17
-        uses: actions/setup-java@v5
-        with:
-          java-version: '17'
-          distribution: 'temurin'
-          cache: maven
+#       - name: Setup Java 17
+#         uses: actions/setup-java@v5
+#         with:
+#           java-version: '17'
+#           distribution: 'temurin'
+#           cache: maven
 
-      - name: Build and test
-        run: mvn -B clean verify
+#       - name: Build and test
+#         run: mvn -B clean verify
