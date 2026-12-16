@@ -1,6 +1,14 @@
 pipeline {
     agent any
 
+     environment {
+            DB_HOST = 'bookmanagement-mysql'
+            DB_PORT = '3306'
+            DB_NAME = 'bookmanagement'
+            DB_USERNAME = 'root'
+            DB_PASSWORD = 'root'
+        }
+
     stages {
 
         stage('Checkout') {
