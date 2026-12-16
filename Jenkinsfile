@@ -32,10 +32,10 @@ pipeline {
             }
         }
 
-        stage('Docker Build') {
-            steps {
-                echo 'Docker image creation will be configured next'
-            }
-        }
+       stage('Docker Build') {
+           steps {
+               sh 'docker build -t bookmanagement:latest .'
+           }
+       }
     }
 }
