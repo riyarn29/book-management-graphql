@@ -1,13 +1,17 @@
 pipeline {
     agent any
 
-     environment {
-            DB_HOST = 'bookmanagement-mysql'
-            DB_PORT = '3306'
-            DB_NAME = 'bookmanagement'
-            DB_USERNAME = 'root'
-            DB_PASSWORD = 'root'
-        }
+    environment {
+        SPRING_DATASOURCE_URL = 'jdbc:mysql://bookmanagement-mysql:3306/bookmanagement'
+        SPRING_DATASOURCE_USERNAME = 'root'
+        SPRING_DATASOURCE_PASSWORD = 'root'
+
+        DB_HOST = 'bookmanagement-mysql'
+        DB_PORT = '3306'
+        DB_NAME = 'bookmanagement'
+        DB_USERNAME = 'root'
+        DB_PASSWORD = 'root'
+    }
 
     stages {
 
