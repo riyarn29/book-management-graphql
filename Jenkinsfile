@@ -9,21 +9,16 @@ pipeline {
             }
         }
 
-        stage('Build') {
+        stage('Build & Test') {
             steps {
-                echo 'Building Book Management application'
-            }
-        }
-
-        stage('Test') {
-            steps {
-                echo 'Running application tests'
+                sh 'chmod +x mvnw'
+                sh './mvnw -B clean verify'
             }
         }
 
         stage('Docker Build') {
             steps {
-                echo 'Building Docker image'
+                echo 'Docker image creation will be configured next'
             }
         }
     }
