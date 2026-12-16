@@ -19,6 +19,10 @@ pipeline {
 
         stage('Build & Test') {
             steps {
+                sh 'echo "DB_HOST=$DB_HOST"'
+                sh 'echo "DB_PORT=$DB_PORT"'
+                sh 'echo "DB_NAME=$DB_NAME"'
+
                 sh 'chmod +x mvnw'
                 sh './mvnw -B clean verify'
             }
