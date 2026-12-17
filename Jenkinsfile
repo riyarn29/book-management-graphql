@@ -37,35 +37,29 @@ pipeline {
             }
         }
 
-        stage('Deploy') {
-            steps {
-                sh '''
-                    echo "Waiting for MySQL..."
 
-                    for i in $(seq 1 30); do
-                        if docker exec bookmanagement-mysql mysqladmin ping -h 127.0.0.1 -uroot -proot --silent; then
-                            echo "MySQL is ready!"
-                            break
-                        fi
-                        sleep 2
-                    done
+stage('Deploy') {
+    steps {
+        sh '''
+            echo "Checking MySQL..."
 
-                    docker rm -f bookmanagement-app || true
+            docker exec bookmanagement-mysql mysqladmin ping -h 127.0.0.1 -uroot -proot --silent
 
-                    docker run -d \
-                        --name bookmanagement-app \
-                        --network bookmanagement-network \
-                        --restart unless-stopped \
-                        -p 8082:8082 \
-                        -e DB_HOST="$DB_HOST" \
-                        -e DB_PORT="$DB_PORT" \
-                        -e DB_NAME="$DB_NAME" \
-                        -e DB_USERNAME="$DB_USERNAME" \
-                        -e DB_PASSWORD="$DB_PASSWORD" \
-                        bookmanagement:latest
-                '''
-            }
-        }
+            docker rm -f bookmanagement-app || true
+
+            docker run -d \
+                --name bookmanagement-app \
+                --network bookmanagement-network \
+                --restart unless-stopped \
+                -p 8082:8082 \
+                -e SPRING_DATASOURCE_URL=jdbc:mysql://bookmanagement-mysql:3306/bookmanagement \
+                -e SPRING_DATASOURCE_USERNAME=root \
+                -e SPRING_DATASOURCE_PASSWORD=root \
+                bookmanagement:latest
+        '''
+    }
+}
+
     }
 }
 
