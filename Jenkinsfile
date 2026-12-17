@@ -21,7 +21,13 @@ pipeline {
         stage('Build & Test') {
             steps {
                 sh 'chmod +x mvnw'
-                sh './mvnw -B clean verify'
+
+                sh '''
+                    ./mvnw -B clean verify \
+                    -Dspring.datasource.url=jdbc:mysql://bookmanagement-mysql:3306/bookmanagement \
+                    -Dspring.datasource.username=root \
+                    -Dspring.datasource.password=root
+                '''
             }
         }
 
