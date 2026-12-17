@@ -37,5 +37,28 @@ pipeline {
                sh 'docker build -t bookmanagement:latest .'
            }
        }
+
+       stage('Deploy') {
+           steps {
+               sh '''
+                   docker rm -f bookmanagement-app || true
+
+                   docker run -d \
+                       --name bookmanagement-app \
+                       --network bookmanagement-network \
+                       --restart unless-stopped \
+                       -p 8082:8082 \
+                       -e DB_HOST="$DB_HOST" \
+                       -e DB_PORT="$DB_PORT" \
+                       -e DB_NAME="$DB_NAME" \
+                       -e DB_USERNAME="$DB_USERNAME" \
+                       -e DB_PASSWORD="$DB_PASSWORD" \
+                       bookmanagement:latest
+               '''
+           }
+       }
     }
 }
+
+/*
+#Riya123_ and pass Riya@123  */
